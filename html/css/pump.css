@@ -1,0 +1,264 @@
+/* pixel-fuelco | Copyright (c) 2026 Pixel Studio | discord.gg/H56VkFnpqe
+   The dispenser: a brushed steel cabinet with a backlit crown in the brand colour, the segment LCD with its
+   status flags, a lamp for each start condition, the vehicle's tank on a small screen and a separate payment
+   head with keypad and receipt printer. */
+
+.disp {
+    position: relative;
+    width: 84rem;
+    border-radius: 1.5rem 1.5rem 1rem 1rem;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #858c92 0%, #c6ccd0 16%, #969da3 40%, #d1d6d9 66%, #899096 100%);
+    box-shadow: 0 2.5rem 4.5rem rgba(0, 0, 0, 0.6), inset 0 0.1875rem 0 rgba(255, 255, 255, 0.55), 0 0 0 1px #3b4045;
+}
+
+/* backlit crown, glowing a little onto the steel under it */
+.disp-crown {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    height: 5.5rem;
+    padding: 0 var(--sp-8);
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent) 55%, var(--accent-deep));
+    box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--accent) 45%, transparent), inset 0 -0.25rem 0 rgba(0, 0, 0, 0.2), inset 0 0.125rem 0 rgba(255, 255, 255, 0.35);
+    color: var(--accent-ink);
+}
+.disp-crown .wm { color: inherit; }
+.disp-crown .wm b { font-size: 3.25rem; }
+.disp-crown .wm-ron .speed i { height: 0.3125rem; }
+.disp-id { display: flex; align-items: baseline; gap: var(--sp-3); min-width: 0; margin-inline-start: auto; }
+.disp-id small { font: 800 1rem var(--fig); letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.85; }
+html[dir="rtl"] .disp-id small { font: 700 1rem var(--text-font); letter-spacing: 0; }
+.disp-id b { font: 900 2.25rem/1 var(--fig); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crown-x { display: grid; place-items: center; flex: none; width: var(--hit); height: var(--hit); border-radius: 50%; background: rgba(0, 0, 0, 0.18); color: inherit; }
+.crown-x svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+
+.disp-body { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; gap: var(--sp-8); padding: var(--sp-6) var(--sp-8) var(--sp-8); }
+.disp-left { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+
+.lcd-frame { padding: var(--sp-4); border-radius: 0.875rem; background: linear-gradient(180deg, #17191b, #0a0b0c); box-shadow: inset 0 0.25rem 0.75rem rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.5); }
+.lcd {
+    --lcd-on: #142008;
+    --lcd-off: rgba(20, 32, 8, 0.075);
+    padding: var(--sp-3) var(--sp-6) var(--sp-3);
+    border-radius: 0.375rem;
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.18), transparent 45%), linear-gradient(180deg, #bdcaa5, #a3b38b);
+    box-shadow: inset 0 0 1.5rem rgba(40, 55, 25, 0.35);
+}
+/* status flags printed on the glass, lit when they apply */
+.ann { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); padding-bottom: var(--sp-2); border-bottom: 1px solid rgba(20, 30, 10, 0.18); }
+.ann span { padding: var(--sp-1) var(--sp-2); font: 800 0.9375rem/1.2 var(--fig); letter-spacing: 0.16em; color: rgba(20, 32, 8, 0.14); }
+.ann span.on { color: var(--lcd-on); }
+.ann span.run { color: #fff; background: #1e6b2c; }
+.ann span.warn { color: #fff; background: #a86a00; }
+.ann span.alarm { color: #fff; background: #b5281a; }
+.lrow { display: grid; grid-template-columns: 9rem 3.5rem minmax(0, 1fr); align-items: center; padding: var(--sp-1) 0; border-bottom: 1px solid rgba(20, 30, 10, 0.12); }
+.lrow:last-child { border-bottom: 0; }
+.lrow > span { font: 800 1.125rem var(--fig); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(20, 30, 10, 0.72); }
+html[dir="rtl"] .lrow > span { font: 700 1rem var(--text-font); letter-spacing: 0; }
+.lrow em { font: 800 1.125rem var(--fig); font-style: normal; color: rgba(20, 30, 10, 0.55); text-align: center; }
+.lrow .seg7 { justify-content: flex-end; height: 3rem; }
+.lrow.big .seg7 { height: 4.5rem; }
+.lrow.small .seg7 { height: 2.25rem; }
+
+.promo-decal { display: flex; align-items: center; gap: var(--sp-4); min-height: 3.25rem; padding: 0 var(--sp-4); border-radius: 0.5rem; background: #15181c; color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.promo-name { flex: 1; min-width: 0; font: 700 var(--fs-body)/1.3 var(--text-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.promo-was { color: #9aa0a6; font-size: var(--fs-small); white-space: nowrap; }
+.promo-was .num { font: 800 1.125rem var(--fig); letter-spacing: 0.04em; text-decoration: line-through; }
+.promo-decal > b { font: 900 1.5rem var(--fig); color: var(--accent); white-space: nowrap; }
+
+/* B's start conditions as a lamp annunciator on the cabinet: every window lit means Start is allowed */
+.annun { padding: var(--sp-3); border-radius: 0.75rem; background: linear-gradient(180deg, #1b1d20, #101113); box-shadow: inset 0 0.125rem 0.375rem #000, 0 1px 0 rgba(255, 255, 255, 0.5); }
+.annun-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-1) var(--sp-2) var(--sp-3); }
+.annun-head b { font: 800 1.25rem/1 var(--fig); letter-spacing: 0.08em; color: var(--ok); white-space: nowrap; }
+html[dir="rtl"] .annun-head b { font: 700 1rem/1.2 var(--text-font); letter-spacing: 0; }
+.annun-head b .num { font: 800 1.25rem/1 var(--fig); }
+.annun-head b.bad { color: var(--alarm); }
+.annun-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.tile { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-2); min-width: 0; min-height: 3.5rem; padding: var(--sp-3); background: #0a0b0d; box-shadow: inset 0 0 0 1px #24272c; color: #fff; }
+.tile-top { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-small); line-height: 1.25; }
+.tile-top span { min-width: 0; }
+.tile b { font: 800 1.375rem/1.1 var(--fig); letter-spacing: 0.04em; white-space: nowrap; }
+html[dir="rtl"] .tile b.word { font: 700 1.0625rem/1.4 var(--text-font); letter-spacing: 0; }
+.tile.warn { background: radial-gradient(ellipse at 50% 0%, rgba(255, 176, 32, 0.22), #0d0b06 75%); box-shadow: inset 0 0 0 1px rgba(255, 176, 32, 0.55); }
+.tile.warn b, .tile.warn .tile-top { color: var(--warn); }
+.tile.bad { background: radial-gradient(ellipse at 50% 0%, rgba(255, 65, 54, 0.25), #0f0706 75%); box-shadow: inset 0 0 0 1px rgba(255, 65, 54, 0.6); }
+.tile.bad b, .tile.bad .tile-top { color: var(--alarm); }
+
+/* the vehicle's tank on a small carbon screen, its reading beside the bar and never on it */
+.vcard { padding: var(--sp-4) var(--sp-5); border-radius: 0.625rem; background: var(--bg); color: var(--text); box-shadow: 0 0 0 0.25rem #111214, 0 0 0 0.3125rem #5a5f65; }
+.vc-head, .vc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+.vc-head b { font: 800 1.375rem/1 var(--fig); letter-spacing: 0.04em; white-space: nowrap; }
+.vc-bar { display: flex; height: 0.75rem; margin: var(--sp-3) 0; background: #1b1e23; direction: ltr; }
+.vc-bar i { background: #4c535b; }
+.vc-bar em { background: repeating-linear-gradient(-45deg, var(--accent) 0 0.3125rem, color-mix(in srgb, var(--accent) 55%, transparent) 0.3125rem 0.625rem); transition: width 0.25s linear; }
+.vc-bar.full i { background: var(--alarm); }
+.vc-foot { font: 800 1.125rem/1.2 var(--fig); letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; }
+html[dir="rtl"] .vc-foot > span:not(.num) { font: 500 var(--fs-small)/1.3 var(--text-font); letter-spacing: 0; }
+.vc-foot .add { color: var(--accent); }
+
+/* the decals every real dispenser carries */
+.decals { display: flex; align-items: center; gap: var(--sp-4); margin-top: auto; }
+.steps { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 0.5rem; overflow: hidden; background: #15181c; }
+.steps span { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; min-height: 3rem; padding: 0 var(--sp-4); color: #fff; font: 800 1rem/1.1 var(--fig); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+html[dir="rtl"] .steps span { font: 700 0.9375rem/1.3 var(--text-font); letter-spacing: 0; }
+.steps span + span { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12); }
+html[dir="rtl"] .steps span + span { box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.12); }
+.steps b { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 900 1rem/1 var(--fig); }
+.picto { position: relative; flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.25rem #c5281a, 0 0.25rem 0.5rem rgba(0, 0, 0, 0.25); }
+.picto svg { width: 1.75rem; height: 1.75rem; fill: #1c1e21; }
+.picto::after { content: ''; position: absolute; width: 0.25rem; height: 100%; background: #c5281a; transform: rotate(45deg); }
+
+/* the payment head: its own bezel, keypad and printer, with a carbon screen */
+.disp-right { position: relative; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border-radius: 1rem; background: linear-gradient(180deg, #2d3034, #1c1e21); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45); color: #e4e6e9; }
+.pay-head { display: flex; align-items: center; gap: var(--sp-3); min-height: 2rem; }
+.pay-head .wm b { font-size: 1.375rem; }
+.pay-head .wm-ron .speed i { height: 0.1875rem; }
+.pay-head .wm-ron .speed i:nth-child(1) { width: 1.25rem; } .pay-head .wm-ron .speed i:nth-child(2) { width: 0.875rem; } .pay-head .wm-ron .speed i:nth-child(3) { width: 0.5rem; }
+.pay-head .wm small { display: none; }
+.pay-head .wm-globe svg { width: 1.25rem; height: 1.25rem; }
+.pay-tag { font: 800 1.125rem var(--fig); letter-spacing: 0.24em; text-transform: uppercase; color: #c9ccd0; }
+html[dir="rtl"] .pay-tag { font: 700 1rem var(--text-font); letter-spacing: 0; }
+.led-dot { width: 0.625rem; height: 0.625rem; margin-inline-start: auto; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0.625rem var(--ok); }
+
+.payscreen { display: flex; flex-direction: column; border-radius: 0.375rem; background: var(--bg); box-shadow: inset 0 0 0 1px #000, 0 0 0 0.25rem #0d0e10; }
+.pay-row { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); min-height: 4rem; padding: var(--sp-3) var(--sp-5); }
+.pay-row b { font: 900 2.5rem/1 var(--fig); white-space: nowrap; }
+.pay-row b.word { font: 800 1.75rem/1 var(--fig); letter-spacing: 0.06em; text-transform: uppercase; }
+html[dir="rtl"] .pay-row b.word { font: 700 1.25rem/1.3 var(--text-font); letter-spacing: 0; }
+.pay-msg { display: flex; flex-direction: column; gap: var(--sp-1); min-height: 4.25rem; justify-content: center; padding: var(--sp-3) var(--sp-5); border-block: 1px solid var(--line); color: var(--muted); font-size: var(--fs-small); line-height: 1.4; }
+.pay-msg b { font: 800 1.25rem/1.1 var(--fig); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+html[dir="rtl"] .pay-msg b { font: 700 1rem/1.4 var(--text-font); letter-spacing: 0; }
+.pay-msg.ok b { color: var(--ok); }
+.pay-msg.warn { background: rgba(255, 176, 32, 0.07); box-shadow: inset 0.1875rem 0 0 var(--warn); }
+.pay-msg.warn b { color: var(--warn); }
+.pay-msg.bad { background: rgba(255, 65, 54, 0.08); box-shadow: inset 0.1875rem 0 0 var(--alarm); }
+.pay-msg.bad b { color: var(--alarm); }
+html[dir="rtl"] .pay-msg.warn { box-shadow: inset -0.1875rem 0 0 var(--warn); }
+html[dir="rtl"] .pay-msg.bad { box-shadow: inset -0.1875rem 0 0 var(--alarm); }
+
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--sp-2); }
+.hw-btn { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; min-height: var(--hit); padding: 0 var(--sp-3); border-radius: 0.5rem; background: linear-gradient(180deg, #3d4044, #2a2c30); box-shadow: 0 0.1875rem 0 #0f1012; color: #e4e6e9; font: 800 1.0625rem/1.1 var(--fig); letter-spacing: 0.08em; text-transform: uppercase; text-align: start; }
+html[dir="rtl"] .hw-btn { font: 700 0.9375rem/1.3 var(--text-font); letter-spacing: 0; }
+.hw-btn span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-btn small { margin-inline-start: auto; font: 800 1rem var(--fig); color: #a7acb2; letter-spacing: 0.04em; white-space: nowrap; }
+.hw-btn > i { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #151618; }
+.hw-btn.lit > i { background: var(--ok); box-shadow: 0 0 0.5rem var(--ok); }
+.hw-btn svg { flex: none; width: 1.25rem; height: 1.25rem; fill: var(--accent); }
+.hw-btn:disabled { opacity: 0.5; }
+.hw-btn.can { padding-inline: var(--sp-4); }
+
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.key { display: grid; place-items: center; height: var(--hit); border-radius: 0.5rem; background: linear-gradient(180deg, #f5f6f7, #ced2d6); box-shadow: 0 0.25rem 0 #7a8086, inset 0 1px 0 #fff; color: #202327; font: 900 1.625rem/1 var(--fig); }
+.key.fn { background: linear-gradient(180deg, #e4e6e9, #b3b8bd); color: #4a4f55; font-size: 1.375rem; }
+.key svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.key:active:not(:disabled) { transform: translateY(0.125rem); box-shadow: 0 0.125rem 0 #7a8086, inset 0 1px 0 #fff; }
+.key:disabled { opacity: 0.45; }
+
+.go { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); min-height: 4rem; border-radius: 0.75rem; background: radial-gradient(circle at 50% 30%, #5bd86f, #1f8a34 75%); box-shadow: 0 0.3125rem 0 #12551f; color: #fff; font: 900 1.75rem/1 var(--fig); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+html[dir="rtl"] .go { font: 700 1.375rem/1.2 var(--text-font); letter-spacing: 0; }
+.go .num { font: 900 1.75rem/1 var(--fig); letter-spacing: 0.04em; }
+.go:disabled { background: linear-gradient(180deg, #3a3e43, #2e3236); box-shadow: 0 0.3125rem 0 #1d2023; color: #8f959b; }
+.go.off { background: repeating-linear-gradient(-45deg, #4a4e53 0 0.75rem, #42464b 0.75rem 1.5rem); box-shadow: 0 0.3125rem 0 #2c2f33; color: #d9dcdf; letter-spacing: 0.1em; }
+.go.stop { background: radial-gradient(circle at 50% 30%, #ff6b5e, #b8271b 75%); box-shadow: 0 0.3125rem 0 #6e160f; }
+.go.stop:disabled { color: #ffd9d5; opacity: 0.8; }
+.go.done { background: radial-gradient(circle at 50% 30%, #5f6670, #353a40 75%); box-shadow: 0 0.3125rem 0 #1d2023; }
+.why { text-align: center; color: #ff8a80; font-size: var(--fs-small); line-height: 1.3; }
+.why b { font: 800 1rem var(--fig); letter-spacing: 0.08em; text-transform: uppercase; }
+html[dir="rtl"] .why b { font: 700 var(--fs-small) var(--text-font); letter-spacing: 0; }
+
+.printslot { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); margin-top: auto; }
+.printslot i { width: 70%; height: 0.5rem; border-radius: 0.25rem; background: #08090a; box-shadow: inset 0 0.125rem 0.25rem #000; }
+.printslot small { font: 800 0.9375rem var(--fig); letter-spacing: 0.24em; text-transform: uppercase; color: #7a8086; }
+html[dir="rtl"] .printslot small { font: 500 0.9375rem var(--text-font); letter-spacing: 0; }
+
+/* the receipt comes out of the slot and lies over the keys until it is taken */
+.paper { position: absolute; left: var(--sp-5); right: var(--sp-5); top: 4.25rem; z-index: 2; display: none; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); background: #fbf8f1; color: #2b2925; box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.5); }
+.printed .paper { display: flex; animation: print 0.6s ease-out; }
+@keyframes print { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.rc { display: flex; flex-direction: column; gap: var(--sp-1); font: 400 var(--fs-small)/1.4 var(--text-font); }
+.rc-brand { text-align: center; font: 900 1.75rem/1 var(--fig); letter-spacing: 0.12em; }
+.rc-center { text-align: center; font: 800 1.125rem/1.2 var(--fig); letter-spacing: 0.08em; text-transform: uppercase; }
+.rc-small { font: 400 var(--fs-small)/1.4 var(--text-font); text-transform: none; letter-spacing: 0; }
+.rc-cut { height: 0; margin: var(--sp-2) 0; border-top: 1px dashed #b9b2a3; }
+.rc-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); }
+.rc-line span { min-width: 0; color: #5b564c; }
+.rc-line b { font: 800 1.125rem/1.2 var(--fig); letter-spacing: 0.04em; white-space: nowrap; }
+.rc-line.promo b { color: #a3480b; }
+.rc-line.total b { font-size: 1.5rem; }
+.rc-barcode { height: 2rem; margin-top: var(--sp-2); background: repeating-linear-gradient(90deg, #2b2925 0 2px, transparent 2px 4px, #2b2925 4px 5px, transparent 5px 8px, #2b2925 8px 11px, transparent 11px 13px); }
+.paper .btn { flex: none; }
+
+/* the jerry can is sold from its own bay on the cabinet, apart from paying for the car */
+.can-bay { display: flex; margin-top: auto; }
+.can-bay:empty { display: none; }
+.can-bay .hw-btn { flex: 1; min-height: 3.25rem; }
+.can-bay .hw-btn span { font-size: 1.125rem; }
+html[dir="rtl"] .can-bay .hw-btn span { font-size: 0.9375rem; }
+
+/* the first-use hint lies over the cabinet until the player says they've got it */
+.crown-x.help { font: 900 1.375rem/1 var(--fig); }
+.pump-hint { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: var(--sp-8); background: rgba(6, 7, 9, 0.55); border-radius: inherit; }
+.hint-card { display: flex; flex-direction: column; gap: var(--sp-5); width: 34rem; max-width: 100%; padding: var(--sp-8); background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2), inset 0 0.25rem 0 var(--accent), 0 1.5rem 3rem rgba(0, 0, 0, 0.6); }
+.hint-card > b { font: 800 1.75rem/1.1 var(--fig); letter-spacing: 0.04em; text-transform: uppercase; }
+html[dir="rtl"] .hint-card > b { font: 700 1.375rem/1.4 var(--text-font); letter-spacing: 0; }
+.hint-card ol { display: flex; flex-direction: column; gap: var(--sp-3); list-style: none; }
+.hint-card li { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: var(--sp-3); font-size: var(--fs-body); line-height: 1.4; }
+.hint-card li .num { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 900 1.125rem/1 var(--fig); }
+.hint-card .btn { align-self: flex-end; }
+.hw-btn small .num { font: inherit; }
+
+/* The compact pump (Config.Pump.ui = 'compact', the default): a third of the screen, bottom right, bottom left
+   in Arabic, over the game without dimming it so the car stays in view. Same parts as the dispenser, fewer of them. */
+/* end end is the bottom right in English and the bottom left in Arabic: the grid follows the page direction */
+.stage.corner { place-items: end end; padding: var(--sp-8); background: none; }
+.cpump {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    width: 40rem;
+    padding: 0 var(--sp-6) var(--sp-6);
+    border-radius: 1rem;
+    background: var(--panel);
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.55), inset 0 0 0 1px var(--line-2);
+}
+.cp-head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin: 0 calc(-1 * var(--sp-6));
+    padding: var(--sp-3) var(--sp-6);
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent) 55%, var(--accent-deep));
+    color: var(--accent-ink);
+}
+.cp-head .wm { color: inherit; }
+.cp-id { display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; min-width: 0; }
+.cp-id > * { min-width: 0; max-width: 100%; }
+.cp-id b { font: 900 1.5rem/1 var(--fig); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-id > span { font: 600 var(--fs-small)/1.2 var(--text-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-id .num { font: 800 1rem var(--fig); }
+.cp-lcd { padding: var(--sp-3); }
+.cp-lcd .lrow { grid-template-columns: 7rem 2.5rem minmax(0, 1fr); }
+.cp-lcd .lrow .seg7 { height: 2.25rem; }
+.cp-lcd .lrow.big .seg7 { height: 3.25rem; }
+.cp-veh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--sp-2) var(--sp-4); }
+.cp-veh .cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-veh b { font: 800 1.125rem var(--fig); }
+.cp-veh .vc-bar { grid-column: 1 / -1; }
+.cp-msg .pay-msg { min-height: 3.75rem; border-block: 0; background: var(--sunk); }
+.cp-receipt .kv { display: flex; justify-content: space-between; gap: var(--sp-4); color: var(--muted); }
+.cp-receipt .kv b { color: var(--text); font: 800 1.125rem var(--fig); }
+.cp-controls { display: flex; flex-direction: column; gap: var(--sp-3); }
+.cp-amount { display: flex; align-items: center; gap: var(--sp-4); }
+.cp-typed { flex: none; min-width: 7rem; font: 900 2rem/1 var(--fig); }
+html[dir="rtl"] .cp-typed:not(.num) { font: 700 1.25rem/1.3 var(--text-font); }
+.cp-typed.off { color: var(--muted); }
+.cp-amount .chips { flex: 1; justify-content: flex-end; }
+.cp-controls .go { min-height: 3.5rem; font-size: 1.5rem; }
+.cp-controls .why { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+.cp-can .hw-btn.can { width: 100%; }
+.cpump .pump-hint { border-radius: 1rem; padding: var(--sp-5); }

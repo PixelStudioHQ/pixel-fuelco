@@ -1,0 +1,258 @@
+/* pixel-fuelco | Copyright (c) 2026 Pixel Studio | discord.gg/H56VkFnpqe
+   The tablet: a rugged field unit with bumpers in the station's brand colour, running the carbon screens.
+   The Overview is built around the process diagram; every other tab is panels on the same grid. */
+
+.fieldunit { width: 100rem; padding: 2rem 2.75rem; border-radius: 2.5rem; }
+.fieldunit::before, .fieldunit::after { content: ''; position: absolute; width: 5.5rem; height: 5.5rem; border: 0.75rem solid var(--accent); border-right: 0; border-bottom: 0; border-radius: 2.5rem 0 0 0; top: -0.25rem; left: -0.25rem; pointer-events: none; }
+.fieldunit::after { top: auto; left: auto; bottom: -0.25rem; right: -0.25rem; transform: rotate(180deg); }
+.fieldunit > .plate.side { position: absolute; top: 50%; right: 1.375rem; transform: translate(50%, -50%) rotate(90deg); }
+.fieldunit > .cam { position: absolute; top: 0.75rem; left: 50%; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3a4a66, #050607 70%); }
+
+.tb-screen { display: flex; flex-direction: column; height: 54rem; }
+.tb-screen > .topbar, .tb-screen > .tabs, .tb-screen > .alarmstrip { flex: none; }
+
+.topbar .station .role { flex: none; color: var(--muted); font-size: var(--fs-small); }
+.topbar .switch { width: auto; min-width: 14rem; max-width: 22rem; height: var(--hit-sm); font: 800 1.25rem var(--fig); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* the tab strip */
+.tabs { display: flex; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--bg); }
+.tab { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--hit); padding: 0 var(--sp-4); color: var(--muted); font: 800 1.125rem/1 var(--fig); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+html[dir="rtl"] .tab { font: 500 var(--fs-body)/1.2 var(--text-font); letter-spacing: 0; }
+.tab svg { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+.tab:hover { color: var(--text); }
+.tab.on { color: var(--text); box-shadow: inset 0 -0.1875rem 0 var(--accent); background: rgba(255, 255, 255, 0.03); }
+.tab.on svg { fill: var(--accent); }
+
+/* the page: long lists scroll inside it, nothing ever scrolls sideways */
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); padding: var(--sp-6); overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.main::-webkit-scrollbar { width: 0.5rem; }
+.main::-webkit-scrollbar-thumb { background: var(--line-2); }
+.main::-webkit-scrollbar-track { background: transparent; }
+.main > * { flex: none; }
+
+.page-tools { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: var(--hit); }
+.page-tools-end { display: flex; align-items: center; gap: var(--gap-ctl); }
+.page-balance { display: flex; align-items: baseline; gap: var(--sp-4); }
+
+.panel-body { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.panel.accent-top { box-shadow: inset 0 0 0 1px var(--line), inset 0 0.1875rem 0 var(--accent); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.grid-2 > .panel { height: 100%; }
+.grid-ops { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--gap); align-items: start; }
+.loading-grid .panel { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 14rem; }
+
+/* ---- overview ---- */
+.ov { flex: 1; display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.kpi { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; padding: var(--sp-3) var(--pad) var(--sp-4); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--hit-sm); }
+.kpi-top .cap { display: flex; align-items: center; gap: var(--sp-2); }
+.kpi-top .link { min-height: var(--hit-sm); padding-inline: var(--sp-2); margin-inline-end: calc(var(--sp-2) * -1); }
+.kpi .fig-l { font-size: 2.75rem; white-space: nowrap; }
+.kpi-meta { display: flex; align-items: center; gap: var(--sp-3); min-height: 1.75rem; color: var(--muted); font-size: var(--fs-small); white-space: nowrap; overflow: hidden; }
+.kpi-meta s { font-size: var(--fs-small); }
+.kpi .skeleton.big { height: 2.5rem; }
+
+.ov-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--gap); }
+.mimic { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+.mimic .panel-head { margin-bottom: 0; }
+.mimic-svg { flex: 1; min-height: 0; width: 100%; padding: var(--sp-4) 0; direction: ltr; }
+.mimic-svg .t-s { font: 800 17px var(--fig); letter-spacing: 0.06em; }
+.mimic-svg .t-m { font: 800 21px var(--fig); letter-spacing: 0.06em; }
+.flow { stroke-dasharray: 10 8; animation: flow 1s linear infinite; }
+
+/* the stock reading has its own strip under the diagram, never on the tank fill */
+.tankread { display: flex; align-items: center; gap: var(--sp-6); margin: 0 calc(var(--pad) * -1); padding: var(--sp-4) var(--pad); border-top: 1px solid var(--line); }
+.tr-label { display: flex; flex-direction: column; gap: var(--sp-1); }
+.tankread .fig-l { font-size: 3.25rem; white-space: nowrap; }
+.tr-sub { color: var(--muted); font: 600 1.25rem var(--fig); letter-spacing: 0.04em; white-space: nowrap; }
+html[dir="rtl"] .tr-sub { font: 500 var(--fs-small) var(--text-font); letter-spacing: 0; }
+.tr-sub .num { font: 600 1.25rem var(--fig); }
+.tankread .btn { margin-inline-start: auto; }
+
+.ov-side { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+.ov-side .trend { flex: none; }
+.ov-side .feed { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ov-side .feed .panel-body { flex: 1; min-height: 0; overflow: hidden; }
+.main[data-page="overview"] { overflow: hidden; }
+.seg-sub { margin-inline-start: var(--sp-2); opacity: 0.7; font-weight: 600; }
+.chart { display: block; width: 100%; height: 5.5rem; }
+.chart line { stroke: var(--line-2); }
+.chart .bar-a { fill: var(--accent); }
+.chart .bar-b { fill: #6d747d; }
+.chart .bar-b.neg { fill: var(--alarm); }
+.chart-wrap { display: flex; flex-direction: column; gap: var(--sp-2); }
+.chart-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); color: var(--muted); font-size: var(--fs-small); text-align: center; }
+.chart-days span { overflow-wrap: anywhere; line-height: 1.2; }
+.legend { display: flex; gap: var(--sp-4); color: var(--muted); font-size: var(--fs-small); }
+.legend span { display: flex; align-items: center; gap: var(--sp-2); }
+.legend span::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--accent); }
+.legend .k-b::before { background: #6d747d; }
+.ov-side .state { padding: var(--sp-2) var(--sp-4); gap: var(--sp-2); }
+.ov-side .state-icon { width: 2.5rem; height: 2.5rem; }
+.ov-side .state .btn { margin-top: 0; }
+
+/* event journal */
+.journal { width: 100%; border-collapse: collapse; }
+.journal td { height: 2.75rem; padding: 0 var(--sp-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.journal td:first-child { padding-inline-start: 0; }
+.journal td:last-child { padding-inline-end: 0; }
+.journal tr:last-child td { border-bottom: 0; }
+.j-time { width: 4.5rem; font: 700 1.125rem var(--fig); color: var(--muted); }
+.j-tag { width: 3.5rem; font: 800 var(--fs-small) var(--fig); color: var(--faint); letter-spacing: 0.1em; }
+.j-type { width: 1%; font: 800 1rem var(--fig); letter-spacing: 0.08em; text-transform: uppercase; }
+html[dir="rtl"] .j-type { font: 500 var(--fs-small) var(--text-font); letter-spacing: 0; }
+.j-detail { color: var(--muted); font-size: var(--fs-small); line-height: 1.3; white-space: normal !important; overflow-wrap: anywhere; }
+.j-amt { text-align: end; }
+.j-amt b { font: 800 1.25rem var(--fig); letter-spacing: 0.02em; }
+
+/* ---- tables ---- */
+.table { width: 100%; border-collapse: collapse; }
+.table th { height: 2.5rem; padding: 0 var(--sp-4); border-bottom: 1px solid var(--line-2); color: var(--muted); font: 500 var(--fs-cap) var(--text-font); letter-spacing: 0.14em; text-transform: uppercase; text-align: start; white-space: nowrap; }
+html[dir="rtl"] .table th { letter-spacing: 0; text-transform: none; font-size: 1rem; }
+.table td { height: 3.5rem; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th:first-child, .table td:first-child { padding-inline-start: 0; }
+.table th:last-child, .table td:last-child { padding-inline-end: 0; }
+.table tr:last-child td { border-bottom: 0; }
+.table td .num { font: 800 1.25rem var(--fig); letter-spacing: 0.03em; white-space: nowrap; }
+.table td .tag .num { font: inherit; letter-spacing: inherit; }
+.table .end { text-align: end; }
+.table .muted .num { color: var(--muted); }
+.table tr.strong td { font-weight: 700; }
+.table .cell-strong { font-weight: 700; }
+.table .pos .num { color: var(--ok); }
+.table .neg .num { color: var(--alarm); }
+.with-hint { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.row-actions { display: flex; align-items: center; justify-content: flex-start; gap: var(--gap-ctl); flex-wrap: wrap; }
+.row-actions.end, .table .end .row-actions { justify-content: flex-end; }
+
+/* ---- stock ---- */
+.tank { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+.vessel { width: 100%; height: 14rem; }
+.vessel .shell { fill: #0e1013; stroke: #4c535b; stroke-width: 2; }
+.vessel .fill { fill: var(--accent); }
+.vessel .fill.low { fill: var(--alarm); }
+.vessel .pend { fill: color-mix(in srgb, var(--accent) 30%, transparent); }
+.vessel .mk { stroke: #8a919a; stroke-width: 1.5; }
+.vessel .mk-t { fill: #a3aab2; font: 800 16px var(--fig); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); }
+.stat { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.stat b { font: 800 1.75rem/1 var(--fig); letter-spacing: 0.03em; white-space: nowrap; }
+.stat.neg b { color: var(--alarm); }
+.stat.pos b { color: var(--ok); }
+.form { display: flex; flex-direction: column; gap: var(--sp-5); }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.kv-block { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) 0; border-block: 1px solid var(--line); }
+
+/* ---- promotions ---- */
+.preview { display: flex; flex-direction: column; gap: var(--sp-5); }
+.preview-price { display: flex; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap; }
+.preview-price s { color: var(--muted); font: 800 1.75rem var(--fig); }
+.preview-price .fig-xl { font-size: 5rem; }
+.preview-price .unit { font-size: 1.5rem; }
+.preview .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.preview .stat b { font-size: 1.5rem; }
+
+/* ---- operations ---- */
+.account .panel-body { gap: var(--sp-5); }
+.inline { display: flex; align-items: center; gap: var(--gap-ctl); }
+.inline .input { flex: 1; }
+.own-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.own-row:last-child { border-bottom: 0; }
+.own-row > span { min-width: 0; }
+.own-row .inline { flex: none; width: 24rem; }
+.lock-note { display: flex; align-items: center; gap: var(--sp-2); }
+.lock-note svg { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+.expander { padding: 0; }
+.expander > summary { margin: 0; padding: var(--sp-4) var(--pad); cursor: pointer; list-style: none; }
+.expander > summary::-webkit-details-marker { display: none; }
+.expander > summary .chev svg { width: 1.25rem; height: 1.25rem; fill: var(--muted); transform: rotate(90deg); transition: transform 0.15s; }
+.expander[open] > summary .chev svg { transform: rotate(-90deg); }
+.expander > .panel-body { padding: 0 var(--pad) var(--pad); }
+
+/* ---- staff ---- */
+.hire { display: grid; grid-template-columns: 12rem 16rem minmax(0, 1fr); gap: var(--sp-4); align-items: end; }
+.person { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.role-cell .input { width: 14rem; }
+.matrix td:not(:first-child), .matrix th:not(:first-child) { text-align: center; width: 9rem; }
+.matrix .yes, .matrix .no { display: inline-flex; justify-content: center; min-width: 1.5rem; color: var(--faint); }
+
+/* ---- upgrades ---- */
+.up-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--gap); }
+.up-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); min-height: 5.5rem; padding: var(--sp-3) var(--sp-4); box-shadow: inset 0 0 0 1px var(--line); }
+.up-icon { display: grid; place-items: center; width: 3rem; height: 3rem; box-shadow: inset 0 0 0 1px var(--line-2); }
+.up-icon svg { width: 1.375rem; height: 1.375rem; fill: var(--muted); }
+.up-row.owned .up-icon { box-shadow: inset 0 0 0 1px var(--accent); }
+.up-row.owned .up-icon svg { fill: var(--accent); }
+.up-main { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.up-title { display: flex; align-items: center; gap: var(--sp-3); }
+.up-title b { font: 800 1.25rem/1 var(--fig); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+html[dir="rtl"] .up-title b { font: 700 var(--fs-body)/1.3 var(--text-font); letter-spacing: 0; }
+.pips { display: flex; gap: var(--sp-1); }
+.pips i { width: 0.875rem; height: 0.375rem; background: var(--line-2); }
+.pips i.on { background: var(--accent); }
+.up-fx { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); color: var(--muted); font-size: var(--fs-small); line-height: 1.35; }
+.up-next { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text); }
+.up-next .chev svg { width: 1rem; height: 1rem; fill: var(--accent); display: block; }
+html[dir="rtl"] .up-next .chev svg { transform: scaleX(-1); }
+.up-action { display: flex; justify-content: flex-end; }
+
+/* ---- station picker, loading and error ---- */
+.picker-wrap { display: grid; place-items: center; flex: 1; }
+.picker-wrap > .panel { width: 44rem; }
+.picker { display: flex; flex-direction: column; gap: var(--sp-3); }
+.pick { display: flex; align-items: center; gap: var(--sp-5); min-height: 4.5rem; padding: 0 var(--sp-5); box-shadow: inset 0 0 0 1px var(--line-2); text-align: start; }
+.pick:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.pick .wm { width: 9rem; }
+.pick .wm b { font-size: 1.625rem; }
+.pick-main { display: flex; flex-direction: column; gap: var(--sp-1); flex: 1; min-width: 0; }
+.pick-main b { font: 800 1.5rem/1.1 var(--fig); letter-spacing: 0.04em; text-transform: uppercase; }
+.pick-main small { color: var(--muted); font-size: var(--fs-small); }
+.pick .chev svg { width: 1.25rem; height: 1.25rem; fill: var(--muted); display: block; }
+html[dir="rtl"] .pick .chev svg { transform: scaleX(-1); }
+
+/* the price dialog */
+.stepper { display: grid; grid-template-columns: var(--hit) minmax(0, 1fr) var(--hit); gap: var(--gap-ctl); direction: ltr; }
+.icon-btn.lg { width: var(--hit); height: var(--hit); font: 800 1.5rem var(--fig); color: var(--text); }
+.input.big { height: var(--hit); font-size: 1.75rem; text-align: center; }
+html[dir="rtl"] .input.big { text-align: center; }
+
+/* ordering: the two ways to get fuel, side by side, the chosen one outlined in the accent */
+.mode-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-ctl); }
+.mode-card { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; min-height: var(--hit); padding: var(--sp-3) var(--sp-4); background: var(--raise); box-shadow: inset 0 0 0 1px var(--line-2); text-align: start; }
+.mode-card.on { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--raise)); }
+.mode-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.mode-top b { font: 800 1.125rem/1.1 var(--fig); letter-spacing: 0.06em; text-transform: uppercase; }
+html[dir="rtl"] .mode-top b { font: 700 1rem/1.3 var(--text-font); letter-spacing: 0; }
+.mode-top .num { font: 800 1.25rem var(--fig); color: var(--accent); white-space: nowrap; }
+.mode-card small { color: var(--muted); font-size: var(--fs-small); line-height: 1.35; }
+.sub-line { display: block; margin-top: var(--sp-1); color: var(--muted); font: 400 var(--fs-small)/1.3 var(--text-font); }
+.table.orders td { vertical-align: middle; }
+.table.orders .row-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Pages fit the tablet: the page itself never scrolls. A long list scrolls inside its own card, with a visible
+   bar, and a column of forms that doesn't fit scrolls inside its column. Nothing is cut off at the bottom. */
+.main { overflow-y: hidden; }
+.main > .grow { flex: 1 1 auto; min-height: 0; }
+.grow { display: flex; flex-direction: column; min-height: 0; }
+.grow > .panel-head { flex: none; }
+.grow > .panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.up-list.grow { overflow-y: auto; }
+.fit-cols { flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); gap: var(--gap); }
+.fit-cols > .col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; }
+.fit-cols > .col > * { flex: none; }
+.fit-cols > .col > .grow { flex: 1 1 auto; }
+.stock-cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.ops-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.staff-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.scroll-y { overflow-y: auto; }
+.grow > .panel-body, .up-list.grow, .scroll-y { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.grow > .panel-body::-webkit-scrollbar, .up-list.grow::-webkit-scrollbar, .scroll-y::-webkit-scrollbar { width: 0.5rem; }
+.grow > .panel-body::-webkit-scrollbar-thumb, .up-list.grow::-webkit-scrollbar-thumb, .scroll-y::-webkit-scrollbar-thumb { background: var(--line-2); }
+/* the column headings stay in view while the rows scroll under them */
+.grow > .panel-body .table thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); }
+/* the tank on the stock page: the vessel and its figures side by side, no empty half-card */
+.tank-card .tank { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--sp-5); }
+.tank-card .vessel { height: 7.5rem; }
+.tank-card .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }

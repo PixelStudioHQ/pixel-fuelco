@@ -1,0 +1,65 @@
+/* pixel-fuelco | Copyright (c) 2026 Pixel Studio | discord.gg/H56VkFnpqe
+   The office: the brand's back-office terminal on the wall. Six rubber keys, F1 to F6, sit under the glass;
+   each label on the glass is directly above its key, and the key cap carries its number too. */
+
+.terminal { width: 80rem; padding: 3.5rem 2.5rem 2rem; }
+.terminal > .plate.top { position: absolute; top: 1.375rem; left: 50%; transform: translateX(-50%); }
+.terminal > .plate.credit { position: absolute; top: 1.375rem; inset-inline-end: 4.5rem; opacity: 0.6; }
+
+.of-screen { display: grid; grid-template-rows: auto 1fr auto; }
+.of-body { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 22rem; }
+
+.of-entry { display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-8); border-inline-end: 1px solid var(--line); }
+.of-entry h1 { font: 900 5rem/1 var(--fig); letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+html[dir="rtl"] .of-entry h1 { text-align: right; }
+.of-entry h1.long { font-size: 3.75rem; }
+.of-entry h1.xlong { font-size: 2.75rem; line-height: 1.05; }
+.of-safe { display: flex; flex-direction: column; gap: var(--sp-3); }
+.of-safe .inline .input { min-width: 0; }
+.of-status { display: flex; align-items: center; gap: var(--sp-3); }
+.of-status b { font: 700 var(--fs-title)/1.3 var(--text-font); }
+.of-tank { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: auto; }
+.of-tank-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); }
+.of-tank-bar { height: 0.75rem; background: #1b1e23; direction: ltr; }
+.of-tank-bar i { display: block; height: 100%; background: var(--accent); }
+.of-tank-bar.low i { background: var(--warn); }
+
+.of-spec { display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-8); }
+.of-price { display: flex; flex-direction: column; gap: var(--sp-3); }
+.of-price .fig-xl { font-size: 5rem; }
+.of-figs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+.of-figs.single { grid-template-columns: 1fr; }
+.of-figs > div { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.of-figs .fig-l { font-size: 3rem; white-space: nowrap; }
+.of-line { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: var(--sp-3); min-height: 3rem; margin-top: auto; border-top: 1px solid var(--line); }
+.of-line span { color: var(--muted); font-size: var(--fs-small); }
+.of-line b { justify-self: end; font: 700 var(--fs-body)/1.3 var(--text-font); text-align: end; }
+.of-line b.num { font: 800 1.375rem/1 var(--fig); letter-spacing: 0.04em; }
+.of-ledger { display: flex; flex-direction: column; gap: var(--sp-1); }
+.of-confirm { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); background: rgba(255, 255, 255, 0.02); box-shadow: inset 0.25rem 0 0 var(--accent); }
+html[dir="rtl"] .of-confirm { box-shadow: inset -0.25rem 0 0 var(--accent); }
+.of-confirm b { font: 800 1.375rem/1.1 var(--fig); letter-spacing: 0.06em; text-transform: uppercase; }
+html[dir="rtl"] .of-confirm b { font: 700 1.125rem/1.4 var(--text-font); letter-spacing: 0; }
+
+/* soft keys: each label sits right above its rubber key under the glass */
+.softlabels, .hwkeys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-3); padding: 0 var(--sp-5); }
+.softlabels { padding-block: var(--sp-4); border-top: 1px solid var(--line); }
+.soft { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; min-height: 3.75rem; padding: var(--sp-2) var(--sp-4); background: var(--raise); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text); text-align: start; }
+.soft em { flex: none; font: 700 var(--fs-small)/1 var(--text-font); font-style: normal; color: var(--muted); }
+.soft-text { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.soft-text > span { font: 800 1.125rem/1.05 var(--fig); letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
+html[dir="rtl"] .soft-text > span { font: 700 0.9375rem/1.3 var(--text-font); letter-spacing: 0; }
+.soft-text small { color: var(--muted); font: 500 var(--fs-small)/1.2 var(--text-font); overflow-wrap: anywhere; }
+.soft.primary { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.soft.primary em, .soft.primary small { color: inherit; opacity: 0.8; }
+.soft:disabled { background: transparent; box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; }
+.soft:disabled .soft-text > span { color: var(--faint); }
+.soft:disabled em { color: var(--faint); }
+.soft:hover:not(:disabled) { filter: brightness(1.15); }
+.soft.loading .soft-text { opacity: 0.4; }
+
+.of-foot { display: flex; justify-content: center; margin: var(--sp-4) 0 var(--sp-3); }
+.hwkey { display: grid; place-items: center; height: var(--hit); border-radius: 0.5rem; background: linear-gradient(180deg, #4a4c50, #2e3033); box-shadow: 0 0.25rem 0 #151617, inset 0 1px 0 rgba(255, 255, 255, 0.15); color: #b9bcc0; font: 700 var(--fs-small)/1 var(--text-font); }
+.hwkey.lit { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, #fff), var(--accent-deep)); box-shadow: 0 0.25rem 0 color-mix(in srgb, var(--accent-deep) 60%, #000), inset 0 1px 0 rgba(255, 255, 255, 0.35); color: var(--accent-ink); }
+.hwkey:active:not(:disabled), .hwkey.pressed { transform: translateY(0.125rem); box-shadow: 0 0.125rem 0 #151617, inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.hwkey:disabled { color: #5d6268; background: linear-gradient(180deg, #38393c, #26282a); cursor: not-allowed; }

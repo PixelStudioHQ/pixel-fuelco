@@ -1,0 +1,42 @@
+PIXEL FUELCO - LICENCE
+======================
+
+Copyright (c) 2026 Pixel Studio. All rights reserved.
+
+Download:  https://github.com/PixelStudioHQ/pixel-fuelco
+Store:     https://pxdev.tebex.io
+Support:   https://discord.gg/H56VkFnpqe
+
+Pixel FuelCo is free and open source. You get its source so you can read it, learn from it and
+change it for your own server. By downloading or running it you accept these terms.
+
+1. You may
+   - run it, edited or not, on any number of FiveM servers you own or run;
+   - change the code, the configuration and the interface for your own servers;
+   - write your own resources against its exports and events. Those resources are yours;
+   - fork this repository on GitHub. GitHub's own terms allow forks; a fork must keep this
+     licence file and the credits.
+
+2. You may not
+   - sell it or any part of it, put it behind a paywall, a Tebex package, a Patreon or any
+     other payment, or bundle it in paid server packs;
+   - re-upload it anywhere else (forums, Discord, file sites, script packs) as your own
+     release. To share it, share the GitHub link above;
+   - remove or change the Pixel Studio credits in the files or claim it as your own work.
+
+3. Add-ons
+   This free core stays free under these terms. Pixel Studio may sell a separate add-on that
+   plugs into it through its public exports; that add-on has its own licence and is never
+   needed to run this resource.
+
+4. No warranty
+   It is provided "as is", without any warranty. Pixel Studio is not responsible for any
+   damage, data loss, lost in-game money or downtime that comes from using it.
+
+5. Third parties
+   It is made for FiveM (Cfx.re) and works with QBCore, oxmysql, qb-inventory, ox_inventory and
+   qb-target, which belong to their own authors. The bundled Big Shoulders Display and Alexandria
+   fonts are under the SIL Open Font License (html/fonts/OFL.txt). It is not made, endorsed or
+   supported by Rockstar Games, Take-Two Interactive or Cfx.re.
+
+Pixel Studio · https://discord.gg/H56VkFnpqe · https://pxdev.tebex.io
